@@ -27,6 +27,7 @@ const ruleOptionsEnable = {
   FCM: true, // GoogleFCM服务
   YouTube: true, // YouTube视频平台
   Google: true, // Google服务
+  GooglePlay: true, // Google Play商店
   AI: true, // 国外AI服务
   GitHub: true, // GitHub代码托管平台
   Microsoft: true, // Microsoft服务
@@ -428,6 +429,18 @@ const serviceConfigs = [
     },
     icon: `${iconBaseUrl}YouTube.svg`,
     rules: ['RULE-SET,youtube,YouTube'],
+  },
+  {
+    name: 'GooglePlay',
+    baseOption: selectBaseOption,
+    icon: 'https://fastly.jsdelivr.net/gh/Veylune7/MyClash@main/Icons/svg/GooglePlay.svg',
+    rules: [
+      'DOMAIN-SUFFIX,play.google.com,GooglePlay',
+      'DOMAIN-SUFFIX,dl.google.com,GooglePlay',
+      'DOMAIN-SUFFIX,googleplay.com,GooglePlay',
+      'DOMAIN-SUFFIX,xn--ngstr-lra8j.com,GooglePlay',
+      'DOMAIN,play.googleapis.com,GooglePlay',
+    ],
   },
   {
     name: 'Google',
@@ -2202,6 +2215,7 @@ function main(config) {
     ['com.ss.android.ugc.trill', 'TikTok'], // TikTok 国内渠道包
     ['com.anthropic.claude', 'AI'],          // Claude
     ['com.openai.chatgpt', 'AI'],            // ChatGPT
+    ['com.android.vending', 'GooglePlay'],   // Google Play 商店
   ];
   const processRules = processNameMap
     .filter((entry) => ruleOptionsEnable[entry[1]])
