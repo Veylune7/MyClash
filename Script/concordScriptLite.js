@@ -24,6 +24,7 @@ const ruleOptionsEnable = {
 
   // 以下为分流策略配置
   Google: true, // Google服务
+  GooglePlay: true, // Google Play商店
   AI: true, // 国外AI服务
   GitHub: true, // GitHub服务
   月饼Emby: true, // 月饼Emby（emby.my，纯IPv4专用）
@@ -364,6 +365,18 @@ const regionServiceConfigs = regionDefinitions.map((region) => ({
 // 定义分流策略组配置
 const serviceConfigs = [
   ...baseGroups,
+  {
+    name: 'GooglePlay',
+    baseOption: selectBaseOption,
+    icon: 'https://fastly.jsdelivr.net/gh/Veylune7/MyClash@main/Icons/svg/GooglePlay.svg',
+    rules: [
+      'DOMAIN-SUFFIX,play.google.com,GooglePlay',
+      'DOMAIN-SUFFIX,dl.google.com,GooglePlay',
+      'DOMAIN-SUFFIX,googleplay.com,GooglePlay',
+      'DOMAIN-SUFFIX,xn--ngstr-lra8j.com,GooglePlay',
+      'DOMAIN,play.googleapis.com,GooglePlay',
+    ],
+  },
   {
     name: 'Google',
     baseOption: selectBaseOption,
@@ -1883,6 +1896,7 @@ function main(config) {
     ['com.ss.android.ugc.trill', 'TikTok'], // TikTok 国内渠道包
     ['com.anthropic.claude', 'AI'],          // Claude
     ['com.openai.chatgpt', 'AI'],            // ChatGPT
+    ['com.android.vending', 'GooglePlay'],   // Google Play 商店
   ];
   const processRules = processNameMap
     .filter((entry) => ruleOptionsEnable[entry[1]])
