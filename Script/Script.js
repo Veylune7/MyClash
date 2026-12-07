@@ -1805,6 +1805,23 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     nodeDomainPolicies[domain] = Array.isArray(dns) ? dnsList : dnsList[0];
   }
 
+
+  // 山海机场私有 DNS：仅用于山海节点域名（sh-cloudflare.sbs），不影响其他机场。
+  // 这是按节点域名匹配，不是按 proxy-provider 匹配；Mihomo 当前没有 per-provider DNS 字段。
+  // 放在 privateDNS 填充之前执行（2026-12-07 审查后调整）：订阅原生 policy 已覆盖的域名
+  // 不抢（尊重机场自更新），同时抢在填充之前占位，避免合并订阅里别家机场的
+  // privateDNS 被填充逻辑盖到山海域名上。
+  for (const domain of proxyDomains) {
+    if (domain === 'sh-cloudflare.sbs' || domain.endsWith('.sh-cloudflare.sbs')) {
+      const coveredByNativePolicy = Object.keys(nodeDomainPolicies).some((pattern) =>
+        matchDomainPattern(pattern, domain),
+      );
+      if (!coveredByNativePolicy) {
+        nodeDomainPolicies[domain] = shanhaiDNS;
+      }
+    }
+  }
+
   if (privateDNS.length > 0) {
     const coveredPatterns = Object.keys(nodeDomainPolicies);
     for (const domain of proxyDomains) {
@@ -1814,14 +1831,6 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     }
   }
 
-
-  // 山海机场私有 DNS：仅用于山海节点域名（sh-cloudflare.sbs），不影响其他机场。
-  // 这是按节点域名匹配，不是按 proxy-provider 匹配；Mihomo 当前没有 per-provider DNS 字段。
-  for (const domain of proxyDomains) {
-    if (domain === 'sh-cloudflare.sbs' || domain.endsWith('.sh-cloudflare.sbs')) {
-      nodeDomainPolicies[domain] = shanhaiDNS;
-    }
-  }
   const matchedPolicyDomains = Object.keys(nodeDomainPolicies);
   const proxyServerPolicy =
     proxyDomains.size === matchedPolicyDomains.length &&
