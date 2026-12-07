@@ -495,7 +495,7 @@ const serviceConfigs = [
     },
     icon: `${iconBaseUrl}OpenAI.svg`,
     rules: [
-      'RULE-SET,ai,AI',
+      'RULE-SET,ai,AI,no-resolve',
       'DOMAIN,cdn.usefathom.com,AI',
       'DOMAIN-SUFFIX,intercom.io,AI',
       'DOMAIN-SUFFIX,intercomcdn.com,AI',
@@ -2262,9 +2262,13 @@ function main(config) {
     ['com.openai.chatgpt', 'AI'],            // ChatGPT
     ['com.android.vending', 'GooglePlay'],   // Google Play 商店
   ];
-  const processRules = processNameMap
-    .filter((entry) => ruleOptionsEnable[entry[1]])
-    .map((entry) => `PROCESS-NAME,${entry[0]},${entry[1]}`);
+  // 极简国内外分流模式下 TikTok/AI/GooglePlay 等服务组不生成，包名规则必须一并关闭，
+  // 否则规则会指向不存在的策略组、Mihomo 加载报错（2026-12-07 外部审查发现后修复）
+  const processRules = ruleOptionsEnable.极简国内外分流模式
+    ? []
+    : processNameMap
+        .filter((entry) => ruleOptionsEnable[entry[1]])
+        .map((entry) => `PROCESS-NAME,${entry[0]},${entry[1]}`);
   newConfig['rules'] = [
     ...priorityRules,
     ...prefixRules,
