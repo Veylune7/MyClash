@@ -540,7 +540,7 @@ rules:
   # 代理规则（非IP类）
   - DOMAIN-SUFFIX,emby.my,月饼Emby
   - RULE-SET,google,Google
-  - RULE-SET,ai,AI
+  - RULE-SET,ai,AI,no-resolve
   - RULE-SET,github,GitHub
   - DOMAIN,cdn.usefathom.com,AI
   - DOMAIN-SUFFIX,intercom.io,AI
