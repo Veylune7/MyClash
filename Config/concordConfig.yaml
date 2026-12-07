@@ -706,7 +706,7 @@ rules:
   - RULE-SET,googlefcm,FCM
   - RULE-SET,youtube,YouTube
   - RULE-SET,google,Google
-  - RULE-SET,ai,AI
+  - RULE-SET,ai,AI,no-resolve
   - DOMAIN,cdn.usefathom.com,AI
   - DOMAIN-SUFFIX,intercom.io,AI
   - DOMAIN-SUFFIX,intercomcdn.com,AI
