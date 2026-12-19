@@ -1622,10 +1622,12 @@ const defaultDNS = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https:/
 const proxyServerDNS = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
 // Mihomo 的 proxy-server-nameserver 是全局字段；山海通过 proxy-server-nameserver-policy 按节点域名单独覆盖。
 // 使用 DIRECT 避免解析私有 DoH 时回到代理链，防止 DNS 循环。
+// 2026-12-19 山海已把入口迁入公共 DNS 区（securitynet CNAME 到国内入口），
+// 私有 DoH 只回旧海外入口，故改走公共 DNS。
 const shanhaiDNS = [
-  'https://dns01.shanhai.you:16666/dns-query#DIRECT',
-  'https://dns02.shanhai.you:16666/dns-query#DIRECT',
-  'https://dns03.shanhai.you:16666/dns-query#DIRECT',
+  '223.5.5.5#DIRECT',
+  '119.29.29.29#DIRECT',
+  '114.114.114.114#DIRECT',
 ];
 const essentialFakeIpFilter = [
   '*.lan', 'localhost', '+.localhost',
