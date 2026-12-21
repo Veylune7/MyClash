@@ -605,17 +605,6 @@ function fixHttpHost(proxy) {
   };
 }
 
-// 定制（2026-12-21）：SOLO 美国 DMIT 节点 http 传输在 Concord 下不通，临时转 h2 验证。
-function fixDmitH2(proxy) {
-  if (proxy.network !== 'http' || !proxy.name?.includes('DMIT')) return proxy;
-  const httpOpts = proxy['http-opts'] || {};
-  const hostList = httpOpts.headers?.Host;
-  const host = Array.isArray(hostList) && hostList.length > 0 ? hostList : [proxy.server];
-  const path = Array.isArray(httpOpts.path) ? httpOpts.path[0] || '/' : httpOpts.path || '/';
-  const { 'http-opts': _drop, ...rest } = proxy;
-  return { ...rest, network: 'h2', 'h2-opts': { path, host } };
-}
-
 function filterAndNormalizeProxies(config) {
   nodeGroupMatchCache.clear();
 
@@ -665,8 +654,7 @@ function filterAndNormalizeProxies(config) {
 
   const filteredProxies = normalizedProxies
     .map((proxy) => fixDialerProxy(proxy, renameMap, normalizedProxyNames))
-    .map(fixHttpHost)
-    .map(fixDmitH2);
+    .map(fixHttpHost);
 
   if (!filteredProxies.length) {
     throw new Error('配置文件中未找到任何代理节点，请使用机场提供的配置文件进行覆写');
