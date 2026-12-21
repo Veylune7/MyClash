@@ -587,6 +587,24 @@ function getIpVersionPreference() {
 /**
  * 过滤并标准化节点：剔除内置/信息节点、按配置过滤、去重、修复 dialer-proxy 引用，空列表时抛错
  */
+// 定制（2026-12-21）：http 传输节点 Host 为空时用 server 填充。
+// mihomo 会自动以服务器地址作 Host，Concord 内核空列表则不发 Host 头，
+// 部分入口服务器挂起不回导致超时。
+function fixHttpHost(proxy) {
+  if (proxy.network !== 'http') return proxy;
+  const httpOpts = proxy['http-opts'];
+  const host = httpOpts?.headers?.Host;
+  if (Array.isArray(host) && host.length > 0) return proxy;
+  if (typeof host === 'string' && host) return proxy;
+  return {
+    ...proxy,
+    'http-opts': {
+      ...httpOpts,
+      headers: { ...httpOpts?.headers, Host: [proxy.server] },
+    },
+  };
+}
+
 function filterAndNormalizeProxies(config) {
   nodeGroupMatchCache.clear();
 
@@ -634,7 +652,9 @@ function filterAndNormalizeProxies(config) {
 
   const normalizedProxyNames = new Set(normalizedProxies.map((p) => p.name));
 
-  const filteredProxies = normalizedProxies.map((proxy) => fixDialerProxy(proxy, renameMap, normalizedProxyNames));
+  const filteredProxies = normalizedProxies
+    .map((proxy) => fixDialerProxy(proxy, renameMap, normalizedProxyNames))
+    .map(fixHttpHost);
 
   if (!filteredProxies.length) {
     throw new Error('配置文件中未找到任何代理节点，请使用机场提供的配置文件进行覆写');
