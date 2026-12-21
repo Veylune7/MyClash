@@ -668,13 +668,15 @@ function filterAndNormalizeProxies(config) {
   }
 
   const ipVersionPreference = getIpVersionPreference();
-  if (ipVersionPreference) {
-    return filteredProxies.map((proxy) =>
-      proxy['ip-version'] === ipVersionPreference ? proxy : { ...proxy, 'ip-version': ipVersionPreference },
-    );
-  }
-
-  return filteredProxies;
+  // 定制（2026-12-22）：山海节点域名 A 记录是国内入口、AAAA 是海外 AWS 入口，
+  // 强制仅 IPv4，避免 IPv6 优先时走海外入口。
+  return filteredProxies.map((proxy) => {
+    if (String(proxy.server ?? '').endsWith('.sh-cloudflare.sbs')) {
+      return proxy['ip-version'] === 'ipv4' ? proxy : { ...proxy, 'ip-version': 'ipv4' };
+    }
+    if (!ipVersionPreference || proxy['ip-version'] === ipVersionPreference) return proxy;
+    return { ...proxy, 'ip-version': ipVersionPreference };
+  });
 }
 
 // ---构建地区组和倍率组---
