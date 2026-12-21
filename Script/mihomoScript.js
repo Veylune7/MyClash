@@ -1676,6 +1676,7 @@ const proxyServerDns = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'htt
 // 使用 DIRECT 避免解析私有 DoH 时回到代理链，防止 DNS 循环。
 // 山海将取消公共解析，securitynet 等节点域名走私有 DoH（2026-12-21 切回，含 IP 服务器兜底）。
 const shanhaiDNS = [
+  'https://47.112.222.217:16666/dns-query#DIRECT',
   'https://dns01.shanhai.you:16666/dns-query#DIRECT',
   'https://dns02.shanhai.you:16666/dns-query#DIRECT',
   'https://120.76.130.89:16666/dns-query#DIRECT',
