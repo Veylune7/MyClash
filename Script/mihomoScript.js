@@ -1139,6 +1139,10 @@ function buildCustomGroup(filteredProxies, customProxyList = customProxyConfigs)
     if (chainEnabled && customProxy['dialer-proxy'] !== dialerProxyName) {
       customProxy = { ...customProxy, 'dialer-proxy': dialerProxyName };
     }
+    // 定制（2026-12-22）：自定义节点里的山海节点同样强制仅 IPv4 入口。
+    if (String(customProxy.server ?? '').endsWith('.sh-cloudflare.sbs')) {
+      customProxy = { ...customProxy, 'ip-version': 'ipv4' };
+    }
     customProxies.push(customProxy);
   }
 
