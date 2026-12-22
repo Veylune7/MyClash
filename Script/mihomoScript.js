@@ -69,6 +69,7 @@ const ruleOptionsEnable = {
   屏蔽代理QUIC流量: false, // 是否屏蔽非国内目标的 QUIC 流量
   代理IPV4优先: false, // 是否将订阅节点统一为 IPv4 优先（与“代理IPV6优先”同时开启时不生效）
   代理IPV6优先: true, // 是否将订阅节点统一为 IPv6 优先（与“代理IPV4优先”同时开启时不生效）
+  山海强制IPv4: true, // 山海节点仅 IPv4 国内入口（关=跟随全局代理 IP 偏好，IPv6 优先时走海外入口）
   链式代理: false, // 是否启用链式代理（自定义节点作为落地节点，经“链式中转”策略组中转）
 };
 
@@ -1007,10 +1008,12 @@ function filterAndNormalizeProxies(config) {
   }
 
   const ipVersionPreference = getIpVersionPreference();
-  // 定制（2026-12-22）：山海节点域名 A 记录是国内入口、AAAA 是海外 AWS 入口，
-  // 强制仅 IPv4，避免 IPv6 优先时走海外入口。
+  // 定制（2026-12-22）：山海节点域名 A 记录是国内入口、AAAA 是海外 AWS 入口。
+  // 「山海强制IPv4」开关（默认开）：开=强制仅 IPv4 国内入口；
+  // 关=跟随全局代理 IP 偏好（IPv6 优先时走海外入口）。
+  const shanhaiForceIpv4 = ruleOptionsEnable.山海强制IPv4;
   return filteredProxies.map((proxy) => {
-    if (String(proxy.server ?? '').endsWith('.sh-cloudflare.sbs')) {
+    if (shanhaiForceIpv4 && String(proxy.server ?? '').endsWith('.sh-cloudflare.sbs')) {
       return proxy['ip-version'] === 'ipv4' ? proxy : { ...proxy, 'ip-version': 'ipv4' };
     }
     if (!ipVersionPreference || proxy['ip-version'] === ipVersionPreference) return proxy;
@@ -1145,9 +1148,17 @@ function buildCustomGroup(filteredProxies, customProxyList = customProxyConfigs)
     if (chainEnabled && customProxy['dialer-proxy'] !== dialerProxyName) {
       customProxy = { ...customProxy, 'dialer-proxy': dialerProxyName };
     }
-    // 定制（2026-12-22）：自定义节点里的山海节点同样强制仅 IPv4 入口。
+    // 定制（2026-12-22）：自定义节点里的山海节点同样受「山海强制IPv4」开关控制：
+    // 开=强制仅 IPv4 入口；关=跟随全局代理 IP 偏好（无偏好保留原 ip-version）。
     if (String(customProxy.server ?? '').endsWith('.sh-cloudflare.sbs')) {
-      customProxy = { ...customProxy, 'ip-version': 'ipv4' };
+      if (ruleOptionsEnable.山海强制IPv4) {
+        customProxy = { ...customProxy, 'ip-version': 'ipv4' };
+      } else {
+        const ipVersionPreference = getIpVersionPreference();
+        if (ipVersionPreference) {
+          customProxy = { ...customProxy, 'ip-version': ipVersionPreference };
+        }
+      }
     }
     customProxies.push(customProxy);
   }
