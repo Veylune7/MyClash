@@ -39,8 +39,8 @@ const ruleOptionsEnable = {
   Reddit: false, // Reddit论坛
   Line: false, // Line通讯软件
   PikPak: false, // PikPak网盘服务
-  Crypto: false, // 加密货币相关服务
-  PayPal: false, // PayPal支付服务
+  Crypto: true, // 加密货币相关服务
+  PayPal: true, // PayPal支付服务
   EHentai: false, // E-Hentai网站
   Patreon: false, // Patreon创作者赞助平台
   AdBlock: true, // 广告拦截
@@ -51,7 +51,7 @@ const ruleOptionsEnable = {
   美国: true, // 美国节点策略组
   新加坡: true, // 新加坡节点策略组
   台湾: true, // 台湾节点策略组
-  韩国: false, // 韩国节点策略组
+  韩国: true, // 韩国节点策略组
   英国: false, // 英国节点策略组
   法国: false, // 法国节点策略组
   德国: false, // 德国节点策略组
@@ -60,8 +60,8 @@ const ruleOptionsEnable = {
   俄罗斯: false, // 俄罗斯节点策略组
   印度: false, // 印度节点策略组
   马来西亚: false, // 马来西亚节点策略组
-  低倍率节点: true, // 低倍率节点策略组
-  高倍率节点: true, // 高倍率节点策略组
+  低倍率节点: false, // 低倍率节点策略组
+  高倍率节点: false, // 高倍率节点策略组
   家宽节点: true, // 家宽节点策略组
 
   // 以下为非分流策略配置
