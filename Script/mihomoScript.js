@@ -34,18 +34,19 @@ const ruleOptionsEnable = {
   Steam: true, // Steam游戏平台
   TikTok: true, // TikTok视频平台
   Twitter: true, // Twitter社交平台
-  Reddit: true, // Reddit论坛
   Meta: true, // Meta服务
-  Line: true, // Line通讯软件
   Netflix: false, // Netflix视频平台
   月饼Emby: true, // 月饼Emby（emby.my，纯IPv4专用）
   Emby: true, // Emby媒体服务
-  PikPak: true, // PikPak网盘服务
   Spotify: false, // Spotify音乐服务
-  Crypto: true, // 加密货币相关服务
-  PayPal: true, // PayPal支付服务
-  Patreon: false, // Patreon创作者赞助平台
+  Cloudflare: false, // Cloudflare服务
+  Reddit: false, // Reddit论坛
+  Line: false, // Line通讯软件
+  PikPak: false, // PikPak网盘服务
+  Crypto: false, // 加密货币相关服务
+  PayPal: false, // PayPal支付服务
   EHentai: false, // E-Hentai网站
+  Patreon: false, // Patreon创作者赞助平台
   AdBlock: true, // 广告拦截
 
   // 节点策略组
@@ -55,6 +56,13 @@ const ruleOptionsEnable = {
   新加坡: true, // 新加坡节点策略组
   台湾: true, // 台湾节点策略组
   韩国: false, // 韩国节点策略组
+  英国: false, // 英国节点策略组
+  法国: false, // 法国节点策略组
+  加拿大: false, // 加拿大节点策略组
+  澳大利亚: false, // 澳大利亚节点策略组
+  俄罗斯: false, // 俄罗斯节点策略组
+  印度: false, // 印度节点策略组
+  马来西亚: false, // 马来西亚节点策略组
   低倍率节点: true, // 低倍率节点策略组
   高倍率节点: true, // 高倍率节点策略组
   家宽节点: true, // 家宽节点策略组
@@ -207,6 +215,57 @@ const nodeGroupConfigs = [
     flag: '🇰🇷',
     regex: /🇰🇷|韩国|南韩|首尔|釜山|(?<![A-Za-z])(?:KR|KOR)(?![A-Za-z])|korea|seoul/i,
     icon: `${iconBaseUrl}Korea.svg`,
+  },
+  {
+    name: '英国',
+    type: 'region',
+    flag: '🇬🇧',
+    regex:
+      /🇬🇧|英国|伦敦|曼彻斯特|(?<![A-Za-z])UK(?![A-Za-z])|(?:^|[^\d\s])\s*(?<![A-Za-z])GBR?(?![A-Za-z])|united\s*kingdom|britain|england|london/i,
+    icon: `${iconBaseUrl}UnitedKingdom.svg`,
+  },
+  {
+    name: '法国',
+    type: 'region',
+    flag: '🇫🇷',
+    regex: /🇫🇷|法国|巴黎|马赛|(?<![A-Za-z])FRA?(?![A-Za-z])|france|paris/i,
+    icon: `${iconBaseUrl}France.svg`,
+  },
+  {
+    name: '加拿大',
+    type: 'region',
+    flag: '🇨🇦',
+    regex: /🇨🇦|加拿大|多伦多|温哥华|蒙特利尔|(?<![A-Za-z])CAN?(?![A-Za-z])|canada|toronto|vancouver|montreal/i,
+    icon: `${iconBaseUrl}Canada.svg`,
+  },
+  {
+    name: '澳大利亚',
+    type: 'region',
+    flag: '🇦🇺',
+    regex:
+      /🇦🇺|澳大利亚|澳洲|悉尼|墨尔本|布里斯班|珀斯|(?<![A-Za-z])AUS?(?![A-Za-z])|australia|sydney|melbourne|brisbane|perth/i,
+    icon: `${iconBaseUrl}Australia.svg`,
+  },
+  {
+    name: '俄罗斯',
+    type: 'region',
+    flag: '🇷🇺',
+    regex: /🇷🇺|俄罗斯|俄国|莫斯科|圣彼得堡|(?<![A-Za-z])RUS?(?![A-Za-z])|russia|moscow/i,
+    icon: `${iconBaseUrl}Russia.svg`,
+  },
+  {
+    name: '印度',
+    type: 'region',
+    flag: '🇮🇳',
+    regex: /🇮🇳|印度|孟买|新德里|班加罗尔|(?<![A-Za-z])IND?(?![A-Za-z])|india|mumbai|delhi|bangalore/i,
+    icon: `${iconBaseUrl}India.svg`,
+  },
+  {
+    name: '马来西亚',
+    type: 'region',
+    flag: '🇲🇾',
+    regex: /🇲🇾|马来西亚|吉隆坡|(?<![A-Za-z])MYS?(?![A-Za-z])|malaysia|kuala\s*lumpur/i,
+    icon: `${iconBaseUrl}Malaysia.svg`,
   },
 
   {
@@ -610,20 +669,6 @@ const functionalGroupConfigs = [
     ipRules: ['RULE-SET,twitter_ip,Twitter'],
   },
   {
-    name: 'Reddit',
-    baseOption: selectBaseOption,
-    providers: {
-      reddit: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/reddit.mrs`,
-        path: './ruleset/reddit.mrs',
-        'path-in-bundle': 'geo/geosite/reddit.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Reddit.svg`,
-    rules: ['RULE-SET,reddit,Reddit'],
-  },
-  {
     name: 'Meta',
     baseOption: selectBaseOption,
     providers: {
@@ -643,20 +688,6 @@ const functionalGroupConfigs = [
     icon: `${iconBaseUrl}Meta.svg`,
     rules: ['RULE-SET,meta,Meta'],
     ipRules: ['RULE-SET,facebook_ip,Meta'],
-  },
-  {
-    name: 'Line',
-    baseOption: selectBaseOption,
-    providers: {
-      line: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/line.mrs`,
-        path: './ruleset/line.mrs',
-        'path-in-bundle': 'geo/geosite/line.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Line.svg`,
-    rules: ['RULE-SET,line,Line'],
   },
   {
     name: 'Netflix',
@@ -700,22 +731,19 @@ const functionalGroupConfigs = [
       },
     },
     icon: `${iconBaseUrl}Emby.svg`,
-    rules: ['RULE-SET,emby,Emby'],
-  },
-  {
-    name: 'PikPak',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      pikpak: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/pikpak.mrs`,
-        path: './ruleset/pikpak.mrs',
-        'path-in-bundle': 'geo/geosite/pikpak.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}PikPak.svg`,
-    rules: ['RULE-SET,pikpak,PikPak'],
+    rules: [
+      'PROCESS-NAME,com.mountains.hills,Emby',
+      'PROCESS-NAME,com.hamhub.app,Emby',
+      'PROCESS-NAME,com.oumi.utility.media.hub,Emby',
+      'PROCESS-NAME,com.feifeiduck.capyplayer,Emby',
+      'PROCESS-NAME,com.attempt.afusekt,Emby',
+      'PROCESS-NAME,com.hush.yamby,Emby',
+      'PROCESS-NAME,com.railux.mobile,Emby',
+      'PROCESS-NAME,com.yumilo.player,Emby',
+      'PROCESS-NAME,HillsLite.exe,Emby',
+      'PROCESS-NAME,HillsPlayer.exe,Emby',
+      'RULE-SET,emby,Emby',
+    ],
   },
   {
     name: 'Spotify',
@@ -738,6 +766,63 @@ const functionalGroupConfigs = [
     icon: `${iconBaseUrl}Spotify.svg`,
     rules: ['RULE-SET,spotify,Spotify'],
     ipRules: ['RULE-SET,spotify_ip,Spotify'],
+  },
+  {
+    name: 'Cloudflare',
+    baseOption: selectBaseOption,
+    providers: {
+      cloudflare: {
+        ...domainRuleProviderBase,
+        url: `${ruleSetBaseUrl}geosite/cloudflare.mrs`,
+        path: './ruleset/cloudflare.mrs',
+        'path-in-bundle': 'geo/geosite/cloudflare.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}Cloudflare.svg`,
+    rules: ['RULE-SET,cloudflare,Cloudflare'],
+  },
+  {
+    name: 'Reddit',
+    baseOption: selectBaseOption,
+    providers: {
+      reddit: {
+        ...domainRuleProviderBase,
+        url: `${ruleSetBaseUrl}geosite/reddit.mrs`,
+        path: './ruleset/reddit.mrs',
+        'path-in-bundle': 'geo/geosite/reddit.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}Reddit.svg`,
+    rules: ['RULE-SET,reddit,Reddit'],
+  },
+  {
+    name: 'Line',
+    baseOption: selectBaseOption,
+    providers: {
+      line: {
+        ...domainRuleProviderBase,
+        url: `${ruleSetBaseUrl}geosite/line.mrs`,
+        path: './ruleset/line.mrs',
+        'path-in-bundle': 'geo/geosite/line.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}Line.svg`,
+    rules: ['RULE-SET,line,Line'],
+  },
+  {
+    name: 'PikPak',
+    baseOption: selectBaseOption,
+    direct: true,
+    providers: {
+      pikpak: {
+        ...domainRuleProviderBase,
+        url: `${ruleSetBaseUrl}geosite/pikpak.mrs`,
+        path: './ruleset/pikpak.mrs',
+        'path-in-bundle': 'geo/geosite/pikpak.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}PikPak.svg`,
+    rules: ['RULE-SET,pikpak,PikPak'],
   },
   {
     name: 'Crypto',
@@ -770,21 +855,6 @@ const functionalGroupConfigs = [
     rules: ['RULE-SET,paypal,PayPal'],
   },
   {
-    name: 'Patreon',
-    baseOption: selectBaseOption,
-    defaultSelected: '香港',
-    providers: {
-      patreon: {
-        ...domainRuleProviderBase,
-        url: `${ruleSetBaseUrl}geosite/patreon.mrs`,
-        path: './ruleset/patreon.mrs',
-        'path-in-bundle': 'geo/geosite/patreon.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Patreon.svg`,
-    rules: ['RULE-SET,patreon,Patreon'],
-  },
-  {
     name: 'EHentai',
     baseOption: selectBaseOption,
     direct: true,
@@ -799,6 +869,21 @@ const functionalGroupConfigs = [
     },
     icon: `${iconBaseUrl}EHentai.svg`,
     rules: ['RULE-SET,ehentai,EHentai'],
+  },
+  {
+    name: 'Patreon',
+    baseOption: selectBaseOption,
+    defaultSelected: '香港',
+    providers: {
+      patreon: {
+        ...domainRuleProviderBase,
+        url: `${ruleSetBaseUrl}geosite/patreon.mrs`,
+        path: './ruleset/patreon.mrs',
+        'path-in-bundle': 'geo/geosite/patreon.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}Patreon.svg`,
+    rules: ['RULE-SET,patreon,Patreon'],
   },
   {
     name: 'AdBlock',
